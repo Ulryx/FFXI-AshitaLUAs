@@ -1,4 +1,4 @@
--- CatsEyeXI BST 75 / LuAshitacast v1.4
+-- CatsEyeXI BST 75 / LuAshitacast v1.5
 -- Weapons and ammo are manual by design: protect trial axe, TP, jugs and food.
 local profile = {}
 local sets = {
@@ -21,13 +21,13 @@ local sets = {
         Ear1 = 'Fang Earring', Ear2 = 'Spike Earring',
         Body = 'Haubergeon +1', Hands = 'Dusk Gloves',
         Ring1 = 'Fluorite Ring', Ring2 = 'Sun Ring',
-        Back = 'Amemet Mantle +1', Waist = 'Swordbelt',
+        Back = 'Amemet Mantle +1', Waist = 'Swift Belt',
         Legs = "Herder's Subligar", Feet = 'Dusk Ledelsens',
     },
     Accuracy = {
         Hands = 'Ryl.Kgt. Mufflers', Feet = 'Leaping Boots',
         Ring1 = 'Fluorite Ring', Ring2 = 'Ametrine Ring',
-        Waist = 'Ryl.Kgt. Belt',
+        Waist = 'Swift Belt',
     },
     Charm = {
         Head = 'Beast Helm', Neck = 'Bird Whistle', Body = 'Beast Jackcoat',
@@ -48,14 +48,14 @@ local sets = {
         Legs = 'Beast Trousers', Feet = 'Beast Gaiters',
     },
     Reward = { Neck = 'Justice Badge', Body = 'Beast Jackcoat', Feet = 'Beast Gaiters' },
-    Mistral = { Ring1 = 'Sun Ring', Ring2 = 'Sun Ring' },
-    Decimation = { Ring1 = 'Sun Ring', Ring2 = 'Sun Ring' },
+    Mistral = { Ring1 = 'Sun Ring', Ring2 = 'Sun Ring', Waist = 'Swordbelt' },
+    Decimation = { Ring1 = 'Sun Ring', Ring2 = 'Sun Ring', Waist = 'Swordbelt' },
     Tank = { Head = 'Beast Helm', Body = 'Beast Jackcoat',
         Neck = 'Beast Whistle', Ring1 = 'Chrysoberyl Ring',
         Ear2 = 'Tortoise Earring', Feet = 'Beast Gaiters' },
-    WS = { Ring1 = 'Sun Ring', Ring2 = 'Sun Ring' },
-    Rampage = { Ring1 = 'Sun Ring', Ring2 = 'Fluorite Ring', Feet = 'Leaping Boots' },
-    Calamity = { Ring1 = 'Sun Ring', Ring2 = 'Chrysoberyl Ring' },
+    WS = { Ring1 = 'Sun Ring', Ring2 = 'Sun Ring', Waist = 'Swordbelt' },
+    Rampage = { Ring1 = 'Sun Ring', Ring2 = 'Fluorite Ring', Feet = 'Leaping Boots', Waist = 'Swordbelt' },
+    Calamity = { Ring1 = 'Sun Ring', Ring2 = 'Chrysoberyl Ring', Waist = 'Swordbelt' },
     Town = { Body = 'Kupo Suit' },
 }
 profile.Sets = sets
@@ -126,7 +126,7 @@ end
 profile.OnLoad = function()
     gSettings.AllowSyncEquip = true -- ACE gear scaling; use /lac fwd sync off for strict caps
     gSettings.AllowAddSet = false
-    say('Loaded v1.4. /lac fwd help for commands. Weapons and ammo are manual.')
+    say('Loaded v1.5. /lac fwd help for commands. Weapons and ammo are manual.')
 end
 profile.OnUnload = function() end
 profile.HandleCommand = function(args)
