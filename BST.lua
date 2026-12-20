@@ -1,8 +1,13 @@
--- CatsEyeXI BST 75 / LuAshitacast v1.2
+-- CatsEyeXI BST 75 / LuAshitacast v1.3
 -- Weapons and ammo are manual by design: protect trial axe, TP, jugs and food.
 local profile = {}
 local sets = {
-    PetMelee = { Legs = "Herder's Subligar" },
+    -- Pet fighting while master is idle: CHR supports CatsEye jug pets.
+    PetMelee = {
+        Head = "Noble's Ribbon", Neck = 'Bird Whistle', Hands = 'Beast Gloves',
+        Ring1 = 'Moon Ring', Ring2 = 'Moon Ring', Waist = 'Corsette',
+        Legs = "Herder's Subligar",
+    },
     Idle = {
         Head = 'Beast Helm', Neck = 'Ryl.Grd. Collar',
         Ear1 = 'Fang Earring', Ear2 = 'Tortoise Earring',
@@ -12,14 +17,18 @@ local sets = {
         Legs = 'Beast Trousers', Feet = 'Beast Gaiters',
     },
     TP = {
-        Head = 'Emperor Hairpin', Neck = 'Ryl.Grd. Collar',
-        Ear1 = 'Fang Earring', Ear2 = 'Beetle Earring',
-        Body = 'Haubergeon +1', Hands = 'Ryl.Kgt. Mufflers',
+        Head = 'Emperor Hairpin', Neck = 'Chivalrous Chain',
+        Ear1 = 'Fang Earring', Ear2 = 'Spike Earring',
+        Body = 'Haubergeon +1', Hands = 'Dusk Gloves',
         Ring1 = 'Fluorite Ring', Ring2 = 'Sun Ring',
-        Back = 'Amemet Mantle', Waist = 'Swordbelt',
-        Legs = "Herder's Subligar", Feet = 'Leaping Boots',
+        Back = 'Amemet Mantle +1', Waist = 'Swordbelt',
+        Legs = "Herder's Subligar", Feet = 'Dusk Ledelsens',
     },
-    Accuracy = { Ring1 = 'Fluorite Ring', Ring2 = 'Ametrine Ring' },
+    Accuracy = {
+        Hands = 'Ryl.Kgt. Mufflers', Feet = 'Leaping Boots',
+        Ring1 = 'Fluorite Ring', Ring2 = 'Ametrine Ring',
+        Waist = 'Ryl.Kgt. Belt',
+    },
     Charm = {
         Head = 'Beast Helm', Neck = 'Bird Whistle', Body = 'Beast Jackcoat',
         Hands = 'Beast Gloves', Ring1 = 'Moon Ring', Ring2 = 'Moon Ring',
@@ -31,14 +40,14 @@ local sets = {
         Ring1 = 'Moon Ring', Ring2 = 'Moon Ring', Waist = 'Corsette',
         Legs = 'Beast Trousers', Feet = 'Beast Gaiters',
     },
-    Reward = { Body = 'Beast Jackcoat', Feet = 'Beast Gaiters' },
+    Reward = { Neck = 'Justice Badge', Body = 'Beast Jackcoat', Feet = 'Beast Gaiters' },
     Mistral = { Ring1 = 'Sun Ring', Ring2 = 'Sun Ring' },
     Decimation = { Ring1 = 'Sun Ring', Ring2 = 'Sun Ring' },
     Tank = { Head = 'Beast Helm', Body = 'Beast Jackcoat',
         Neck = 'Beast Whistle', Ring1 = 'Chrysoberyl Ring',
         Ear2 = 'Tortoise Earring', Feet = 'Beast Gaiters' },
     WS = { Ring1 = 'Sun Ring', Ring2 = 'Sun Ring' },
-    Rampage = { Ring1 = 'Sun Ring', Ring2 = 'Fluorite Ring' },
+    Rampage = { Ring1 = 'Sun Ring', Ring2 = 'Fluorite Ring', Feet = 'Leaping Boots' },
     Calamity = { Ring1 = 'Sun Ring', Ring2 = 'Chrysoberyl Ring' },
     Town = { Body = 'Kupo Suit' },
 }
@@ -110,7 +119,7 @@ end
 profile.OnLoad = function()
     gSettings.AllowSyncEquip = true -- ACE gear scaling; use /lac fwd sync off for strict caps
     gSettings.AllowAddSet = false
-    say('Loaded v1.2. /lac fwd help for commands. Weapons and ammo are manual.')
+    say('Loaded v1.3. /lac fwd help for commands. Weapons and ammo are manual.')
 end
 profile.OnUnload = function() end
 profile.HandleCommand = function(args)
