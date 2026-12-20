@@ -1,4 +1,4 @@
--- CatsEyeXI BST 75 / LuAshitacast v1.3
+-- CatsEyeXI BST 75 / LuAshitacast v1.4
 -- Weapons and ammo are manual by design: protect trial axe, TP, jugs and food.
 local profile = {}
 local sets = {
@@ -35,6 +35,13 @@ local sets = {
         Waist = 'Corsette', Legs = 'Beast Trousers', Feet = 'Beast Gaiters',
     },
     Ready = {
+        Head = "Noble's Ribbon", Neck = 'Bird Whistle',
+        Body = 'Beast Jackcoat', Hands = 'Beast Gloves',
+        Ring1 = 'Moon Ring', Ring2 = 'Moon Ring', Waist = 'Corsette',
+        Legs = 'Beast Trousers', Feet = 'Beast Gaiters',
+    },
+    -- Dedicated summon set; keep weapons and the equipped jug manual.
+    CallBeast = {
         Head = "Noble's Ribbon", Neck = 'Bird Whistle',
         Body = 'Beast Jackcoat', Hands = 'Beast Gloves',
         Ring1 = 'Moon Ring', Ring2 = 'Moon Ring', Waist = 'Corsette',
@@ -119,7 +126,7 @@ end
 profile.OnLoad = function()
     gSettings.AllowSyncEquip = true -- ACE gear scaling; use /lac fwd sync off for strict caps
     gSettings.AllowAddSet = false
-    say('Loaded v1.3. /lac fwd help for commands. Weapons and ammo are manual.')
+    say('Loaded v1.4. /lac fwd help for commands. Weapons and ammo are manual.')
 end
 profile.OnUnload = function() end
 profile.HandleCommand = function(args)
@@ -158,6 +165,7 @@ profile.HandleAbility = function()
     local a = gData.GetAction()
     if not a then return end
     if a.Name == 'Charm' or a.Name == 'Tame' then equip('Charm')
+    elseif a.Name == 'Call Beast' or a.Name == 'Bestial Loyalty' then equip('CallBeast')
     elseif a.Name == 'Reward' then equip('Reward')
     elseif a.Type == 'Ready' or a.Name == 'Sic' or a.Name == 'Ready' then equip('Ready')
     end
