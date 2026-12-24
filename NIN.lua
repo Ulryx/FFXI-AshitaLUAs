@@ -1,4 +1,4 @@
--- CatsEyeXI NIN / LuAshitacast v1.0
+-- CatsEyeXI NIN / LuAshitacast v1.1
 -- Ulryx's owned gear, intended for NIN 58-75; lower-level fallbacks for strict sync.
 -- Main, Sub, Range, Ammo are deliberately NEVER swapped.
 local profile = {}
@@ -15,11 +15,11 @@ local sets = {
         Head = 'Emperor Hairpin', Neck = 'Ryl.Grd. Collar',
         Ear1 = 'Fang Earring', Ear2 = 'Spike Earring',
         Body = 'Ninja Chainmail', Hands = 'Ochimusha Kote',
-        Ring1 = 'Fluorite Ring', Ring2 = 'Sun Ring',
+        Ring1 = "Sniper's Ring", Ring2 = "Sniper's Ring",
         Back = "Traveler's Mantle", Waist = 'Swift Belt',
         Legs = 'Jujitsu Sitabaki', Feet = 'Leaping Boots',
     },
-    Accuracy = { Hands = 'Battle Gloves', Ring2 = 'Ametrine Ring' },
+    Accuracy = { Hands = 'Battle Gloves', Ring1 = "Sniper's Ring", Ring2 = "Sniper's Ring" },
     Tank = {
         Head = 'Emperor Hairpin', Ear1 = 'Bloodbead Earring',
         Ear2 = 'Wing Earring', Body = 'Ninja Chainmail',
@@ -56,7 +56,7 @@ local levels = {
     ['Chrysoberyl Ring']=54, ['Fluorite Ring']=54, ["Traveler's Mantle"]=12,
     ['Swift Belt']=50, ['Ninja Hakama']=52, ['Leaping Boots']=7,
     ['Fang Earring']=55, ['Spike Earring']=55, ['Ochimusha Kote']=34,
-    ['Sun Ring']=54, ['Jujitsu Sitabaki']=37, ['Ametrine Ring']=36,
+    ["Sniper's Ring"]=40, ['Sun Ring']=54, ['Jujitsu Sitabaki']=37, ['Ametrine Ring']=36,
     ['Swordbelt']=43, ['Ninja Hatsuburi']=56, ['Zircon Ring']=54,
     ['Ninja Kyahan']=54, ['Carapace Ring']=45, ['Kupo Suit']=1, ['Chivalrous Chain']=60,
     ['Amemet Mantle +1']=61, ['Haubergeon +1']=59,
@@ -194,7 +194,7 @@ end
 profile.OnLoad = function()
     gSettings.AllowSyncEquip = true
     gSettings.AllowAddSet = false
-    say('Loaded v1.0. /lac fwd help for commands. Weapons and ammo are manual.')
+    say('Loaded v1.1. /lac fwd help for commands. Weapons and ammo are manual.')
 end
 profile.OnUnload = function() end
 profile.HandleCommand = function(args)
