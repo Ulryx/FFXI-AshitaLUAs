@@ -1,4 +1,4 @@
--- CatsEyeXI NIN / LuAshitacast v1.1
+-- CatsEyeXI NIN / LuAshitacast v1.2
 -- Ulryx's owned gear, intended for NIN 58-75; lower-level fallbacks for strict sync.
 -- Main, Sub, Range, Ammo are deliberately NEVER swapped.
 local profile = {}
@@ -15,7 +15,7 @@ local sets = {
         Head = 'Emperor Hairpin', Neck = 'Ryl.Grd. Collar',
         Ear1 = 'Fang Earring', Ear2 = 'Spike Earring',
         Body = 'Ninja Chainmail', Hands = 'Ochimusha Kote',
-        Ring1 = "Sniper's Ring", Ring2 = "Sniper's Ring",
+        Ring1 = 'Rajas Ring', Ring2 = "Sniper's Ring",
         Back = "Traveler's Mantle", Waist = 'Swift Belt',
         Legs = 'Jujitsu Sitabaki', Feet = 'Leaping Boots',
     },
@@ -28,11 +28,11 @@ local sets = {
         Legs = 'Ninja Hakama', Feet = 'Leaping Boots',
     },
     WS = {
-        Hands = 'Ochimusha Kote', Ring1 = 'Sun Ring', Ring2 = 'Sun Ring',
+        Hands = 'Ochimusha Kote', Ring1 = 'Rajas Ring', Ring2 = 'Sun Ring',
         Waist = 'Swordbelt', Feet = 'Leaping Boots',
         Legs = 'Jujitsu Sitabaki',
     },
-    Jin = { Ring1 = 'Fluorite Ring', Ring2 = 'Sun Ring' },
+    Jin = { Ring1 = 'Rajas Ring', Ring2 = 'Sun Ring' },
     WSAccuracy = { Hands = 'Battle Gloves', Ring1 = 'Fluorite Ring', Ring2 = 'Ametrine Ring', Waist = 'Swift Belt' },
     Utsusemi = { Hands = 'Battle Gloves', Waist = 'Swift Belt', Back = "Traveler's Mantle", Feet = 'Leaping Boots' },
     Ninjutsu = { Head = 'Ninja Hatsuburi', Ring1 = 'Zircon Ring', Waist = 'Swift Belt' },
@@ -56,7 +56,7 @@ local levels = {
     ['Chrysoberyl Ring']=54, ['Fluorite Ring']=54, ["Traveler's Mantle"]=12,
     ['Swift Belt']=50, ['Ninja Hakama']=52, ['Leaping Boots']=7,
     ['Fang Earring']=55, ['Spike Earring']=55, ['Ochimusha Kote']=34,
-    ["Sniper's Ring"]=40, ['Sun Ring']=54, ['Jujitsu Sitabaki']=37, ['Ametrine Ring']=36,
+    ["Sniper's Ring"]=40, ['Rajas Ring']=30, ['Sun Ring']=54, ['Jujitsu Sitabaki']=37, ['Ametrine Ring']=36,
     ['Swordbelt']=43, ['Ninja Hatsuburi']=56, ['Zircon Ring']=54,
     ['Ninja Kyahan']=54, ['Carapace Ring']=45, ['Kupo Suit']=1, ['Chivalrous Chain']=60,
     ['Amemet Mantle +1']=61, ['Haubergeon +1']=59,
@@ -194,7 +194,7 @@ end
 profile.OnLoad = function()
     gSettings.AllowSyncEquip = true
     gSettings.AllowAddSet = false
-    say('Loaded v1.1. /lac fwd help for commands. Weapons and ammo are manual.')
+    say('Loaded v1.2. /lac fwd help for commands. Weapons and ammo are manual.')
 end
 profile.OnUnload = function() end
 profile.HandleCommand = function(args)
