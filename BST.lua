@@ -1,4 +1,4 @@
--- CatsEyeXI BST 75 / LuAshitacast v1.6
+-- CatsEyeXI BST 75 / LuAshitacast v1.7
 -- Weapons and ammo are manual by design: protect trial axe, TP, jugs and food.
 local profile = {}
 local sets = {
@@ -20,7 +20,7 @@ local sets = {
         Head = 'Emperor Hairpin', Neck = 'Chivalrous Chain',
         Ear1 = 'Fang Earring', Ear2 = 'Spike Earring',
         Body = 'Haubergeon +1', Hands = 'Dusk Gloves',
-        Ring1 = "Sniper's Ring", Ring2 = "Sniper's Ring",
+        Ring1 = 'Rajas Ring', Ring2 = "Sniper's Ring",
         Back = 'Amemet Mantle +1', Waist = 'Swift Belt',
         Legs = "Herder's Subligar", Feet = 'Dusk Ledelsens',
     },
@@ -48,15 +48,15 @@ local sets = {
         Legs = 'Beast Trousers', Feet = 'Beast Gaiters',
     },
     Reward = { Neck = 'Justice Badge', Body = 'Beast Jackcoat', Feet = 'Beast Gaiters' },
-    Mistral = { Ring1 = 'Sun Ring', Ring2 = 'Sun Ring', Waist = 'Swordbelt' },
-    Decimation = { Ring1 = 'Sun Ring', Ring2 = 'Sun Ring', Waist = 'Swordbelt' },
+    Mistral = { Ring1 = 'Rajas Ring', Ring2 = 'Sun Ring', Waist = 'Swordbelt' },
+    Decimation = { Ring1 = 'Rajas Ring', Ring2 = 'Sun Ring', Waist = 'Swordbelt' },
     Tank = { Head = 'Beast Helm', Body = 'Beast Jackcoat',
         Neck = 'Beast Whistle', Ring1 = 'Chrysoberyl Ring',
         Ear2 = 'Tortoise Earring', Feet = 'Beast Gaiters' },
     TankMaster = { Ring2 = 'Sun Ring' }, -- preserve the engaged tank ring; pet-only tank keeps CHR
-    WS = { Ring1 = 'Sun Ring', Ring2 = 'Sun Ring', Waist = 'Swordbelt' },
-    Rampage = { Ring1 = 'Sun Ring', Ring2 = 'Fluorite Ring', Feet = 'Leaping Boots', Waist = 'Swordbelt' },
-    Calamity = { Ring1 = 'Sun Ring', Ring2 = 'Chrysoberyl Ring', Waist = 'Swordbelt' },
+    WS = { Ring1 = 'Rajas Ring', Ring2 = 'Sun Ring', Waist = 'Swordbelt' },
+    Rampage = { Ring1 = 'Rajas Ring', Ring2 = 'Fluorite Ring', Feet = 'Leaping Boots', Waist = 'Swordbelt' },
+    Calamity = { Ring1 = 'Rajas Ring', Ring2 = 'Chrysoberyl Ring', Waist = 'Swordbelt' },
     Town = { Body = 'Kupo Suit' },
 }
 profile.Sets = sets
@@ -127,7 +127,7 @@ end
 profile.OnLoad = function()
     gSettings.AllowSyncEquip = true -- ACE gear scaling; use /lac fwd sync off for strict caps
     gSettings.AllowAddSet = false
-    say('Loaded v1.6. /lac fwd help for commands. Weapons and ammo are manual.')
+    say('Loaded v1.7. /lac fwd help for commands. Weapons and ammo are manual.')
 end
 profile.OnUnload = function() end
 profile.HandleCommand = function(args)
