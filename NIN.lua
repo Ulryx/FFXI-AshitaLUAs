@@ -1,4 +1,4 @@
--- CatsEyeXI NIN / LuAshitacast v1.3
+-- CatsEyeXI NIN / LuAshitacast v1.4
 -- Ulryx's owned gear, intended for NIN 58-75; lower-level fallbacks for strict sync.
 -- Main, Sub, Range, Ammo are deliberately NEVER swapped.
 local profile = {}
@@ -22,7 +22,7 @@ local sets = {
     Accuracy = { Ring1 = "Sniper's Ring", Ring2 = "Sniper's Ring" },
     Tank = {
         Head = 'Emperor Hairpin', Ear1 = 'Bloodbead Earring',
-        Ear2 = 'Wing Earring', Body = 'Ninja Chainmail',
+        Ear2 = 'Wing Earring', Body = 'Scorpion Harness',
         Hands = 'Rasetsu Tekko', Ring1 = 'Chrysoberyl Ring',
         Ring2 = 'Fluorite Ring', Back = "Traveler's Mantle",
         Legs = 'Ninja Hakama', Feet = 'Leaping Boots',
@@ -40,6 +40,7 @@ local sets = {
     Ranged = { Head = 'Emperor Hairpin', Ring2 = 'Carapace Ring', Legs = 'Ninja Hakama', Feet = 'Leaping Boots' },
     Movement = { Feet = 'Ninja Kyahan' },
     Town = { Body = 'Kupo Suit', Hands = 'Rasetsu Tekko', Feet = 'Leaping Boots' },
+    Ziel74 = { Neck = 'Ziel Charm' },
     Neck60 = { Neck = 'Chivalrous Chain' },
     Attack61 = { Back = 'Amemet Mantle +1' },
     Haub59 = { Body = 'Haubergeon +1' },
@@ -58,7 +59,7 @@ local levels = {
     ['Fang Earring']=55, ['Spike Earring']=55, ['Ochimusha Kote']=34,
     ["Sniper's Ring"]=40, ['Rajas Ring']=30, ['Sun Ring']=54, ['Jujitsu Sitabaki']=37, ['Ametrine Ring']=36,
     ['Swordbelt']=43, ['Ninja Hatsuburi']=56, ['Zircon Ring']=54,
-    ['Ninja Kyahan']=54, ['Carapace Ring']=45, ['Kupo Suit']=1, ['Chivalrous Chain']=60,
+    ['Ninja Kyahan']=54, ['Carapace Ring']=45, ['Kupo Suit']=1, ['Chivalrous Chain']=60, ['Ziel Charm']=74, ['Scorpion Harness']=57,
     ['Amemet Mantle +1']=61, ['Haubergeon +1']=59,
     ['Dusk Gloves']=72, ['Dusk Ledelsens']=72, ['Ninja Tekko']=60,
     ['Brigandine']=45, ['Soil Sitabaki']=29, ['Sardonyx Ring']=14,
@@ -160,6 +161,7 @@ local function combat(p, selected)
     if n >= 72 then overlay(out, 'Haste72') end
     if selected == 'acc' then
         overlay(out, 'Accuracy')
+        if n >= 74 then overlay(out, 'Ziel74') end
         if n >= 59 then overlay(out, 'Haub59') end
     elseif selected == 'tank' then
         overlay(out, 'Tank')
@@ -181,6 +183,7 @@ local function spellGear(p, a)
     if a.Name:match('^Utsusemi:') then
         overlay(out, 'Tank')
         overlay(out, 'Utsusemi')
+        if level(p) >= 60 then overlay(out, 'Neck60') end
         -- Gear haste improves recast, not initial cast time. No owned FC gear assumed.
         if level(p) >= 72 then overlay(out, 'Haste72') end
     else
@@ -194,7 +197,7 @@ end
 profile.OnLoad = function()
     gSettings.AllowSyncEquip = true
     gSettings.AllowAddSet = false
-    say('Loaded v1.3. /lac fwd help for commands. Weapons and ammo are manual.')
+    say('Loaded v1.4. /lac fwd help for commands. Weapons and ammo are manual.')
 end
 profile.OnUnload = function() end
 profile.HandleCommand = function(args)
@@ -244,6 +247,10 @@ profile.HandleWeaponskill = function()
     if level(p) >= 59 then overlay(out, 'Haub59') end
     if a and (a.Name == 'Blade: Jin' or a.Name == 'Blade: Ku') then overlay(out, 'Jin') end
     if mode == 'acc' or (a and (a.Name == 'Blade: Retsu' or a.Name == 'Blade: Teki')) then overlay(out, 'WSAccuracy') end
+    -- Elemental-only katana WS do not benefit from physical WS accuracy.
+    if level(p) >= 74 and a and a.Name ~= 'Blade: Ei' and a.Name ~= 'Blade: Yu' then
+        overlay(out, 'Ziel74')
+    end
     equip(out, p)
 end
 profile.HandlePreshot = function()
