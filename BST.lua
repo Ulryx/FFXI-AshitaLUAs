@@ -1,4 +1,4 @@
--- CatsEyeXI BST 75 / LuAshitacast v1.8
+-- CatsEyeXI BST 75 / LuAshitacast v1.9
 -- Weapons and ammo are manual by design: protect trial axe, TP, jugs and food.
 local profile = {}
 local sets = {
@@ -58,7 +58,8 @@ local sets = {
     WS = { Ring1 = 'Rajas Ring', Ring2 = 'Sun Ring', Waist = 'Swordbelt' },
     Rampage = { Ring1 = 'Rajas Ring', Ring2 = 'Fluorite Ring', Feet = 'Leaping Boots', Waist = 'Swordbelt' },
     Calamity = { Ring1 = 'Rajas Ring', Ring2 = 'Chrysoberyl Ring', Waist = 'Swordbelt' },
-    Town = { Body = 'Kupo Suit' },
+    -- Kupo Suit occupies the leg slot; never request pants in town.
+    Town = { Body = 'Kupo Suit', Hands = 'Ryl.Kgt. Mufflers', Feet = 'Beast Gaiters' },
 }
 profile.Sets = sets
 
@@ -136,7 +137,7 @@ end
 profile.OnLoad = function()
     gSettings.AllowSyncEquip = true -- ACE gear scaling; use /lac fwd sync off for strict caps
     gSettings.AllowAddSet = false
-    say('Loaded v1.8. /lac fwd help for commands. Weapons and ammo are manual.')
+    say('Loaded v1.9. /lac fwd help for commands. Weapons and ammo are manual.')
 end
 profile.OnUnload = function() end
 profile.HandleCommand = function(args)
@@ -166,7 +167,7 @@ profile.HandleDefault = function()
     local a = gData.GetPetAction()
     if not a and p.Status == 'Idle' and (not pet or pet.Status ~= 'Engaged') and
        (townMode == 'on' or (townMode == 'auto' and env and towns[env.Area])) then
-        equip('Idle'); equip('Town'); return
+        equip('Town'); return
     end
     if base() then petAction() end
 end
