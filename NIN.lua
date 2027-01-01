@@ -1,4 +1,4 @@
--- CatsEyeXI NIN / LuAshitacast v1.2
+-- CatsEyeXI NIN / LuAshitacast v1.3
 -- Ulryx's owned gear, intended for NIN 58-75; lower-level fallbacks for strict sync.
 -- Main, Sub, Range, Ammo are deliberately NEVER swapped.
 local profile = {}
@@ -6,7 +6,7 @@ local sets = {
     Idle = {
         Head = 'Emperor Hairpin', Neck = 'Ryl.Grd. Collar',
         Ear1 = 'Bloodbead Earring', Ear2 = 'Wing Earring',
-        Body = 'Ninja Chainmail', Hands = 'Battle Gloves',
+        Body = 'Ninja Chainmail', Hands = 'Rasetsu Tekko',
         Ring1 = 'Chrysoberyl Ring', Ring2 = 'Fluorite Ring',
         Back = "Traveler's Mantle", Waist = 'Swift Belt',
         Legs = 'Ninja Hakama', Feet = 'Leaping Boots',
@@ -19,11 +19,11 @@ local sets = {
         Back = "Traveler's Mantle", Waist = 'Swift Belt',
         Legs = 'Jujitsu Sitabaki', Feet = 'Leaping Boots',
     },
-    Accuracy = { Hands = 'Battle Gloves', Ring1 = "Sniper's Ring", Ring2 = "Sniper's Ring" },
+    Accuracy = { Ring1 = "Sniper's Ring", Ring2 = "Sniper's Ring" },
     Tank = {
         Head = 'Emperor Hairpin', Ear1 = 'Bloodbead Earring',
         Ear2 = 'Wing Earring', Body = 'Ninja Chainmail',
-        Hands = 'Battle Gloves', Ring1 = 'Chrysoberyl Ring',
+        Hands = 'Rasetsu Tekko', Ring1 = 'Chrysoberyl Ring',
         Ring2 = 'Fluorite Ring', Back = "Traveler's Mantle",
         Legs = 'Ninja Hakama', Feet = 'Leaping Boots',
     },
@@ -33,13 +33,13 @@ local sets = {
         Legs = 'Jujitsu Sitabaki',
     },
     Jin = { Ring1 = 'Rajas Ring', Ring2 = 'Sun Ring' },
-    WSAccuracy = { Hands = 'Battle Gloves', Ring1 = 'Fluorite Ring', Ring2 = 'Ametrine Ring', Waist = 'Swift Belt' },
-    Utsusemi = { Hands = 'Battle Gloves', Waist = 'Swift Belt', Back = "Traveler's Mantle", Feet = 'Leaping Boots' },
+    WSAccuracy = { Ring1 = 'Fluorite Ring', Ring2 = 'Ametrine Ring', Waist = 'Swift Belt' },
+    Utsusemi = { Hands = 'Rasetsu Tekko', Waist = 'Swift Belt', Back = "Traveler's Mantle", Feet = 'Leaping Boots' },
     Ninjutsu = { Head = 'Ninja Hatsuburi', Ring1 = 'Zircon Ring', Waist = 'Swift Belt' },
     Nuke = { Ring2 = 'Chrysoberyl Ring' }, -- defensive second ring; only one INT ring owned
     Ranged = { Head = 'Emperor Hairpin', Ring2 = 'Carapace Ring', Legs = 'Ninja Hakama', Feet = 'Leaping Boots' },
     Movement = { Feet = 'Ninja Kyahan' },
-    Town = { Body = 'Kupo Suit', Hands = 'Battle Gloves', Feet = 'Leaping Boots' },
+    Town = { Body = 'Kupo Suit', Hands = 'Rasetsu Tekko', Feet = 'Leaping Boots' },
     Neck60 = { Neck = 'Chivalrous Chain' },
     Attack61 = { Back = 'Amemet Mantle +1' },
     Haub59 = { Body = 'Haubergeon +1' },
@@ -52,7 +52,7 @@ profile.Sets = sets
 -- Sync on allows ACE scaling of gear the character can normally wear.
 local levels = {
     ['Emperor Hairpin']=24, ['Ryl.Grd. Collar']=55, ['Bloodbead Earring']=32,
-    ['Wing Earring']=35, ['Ninja Chainmail']=58, ['Battle Gloves']=14,
+    ['Wing Earring']=35, ['Ninja Chainmail']=58, ['Rasetsu Tekko']=72, ['Chain Mittens']=24,
     ['Chrysoberyl Ring']=54, ['Fluorite Ring']=54, ["Traveler's Mantle"]=12,
     ['Swift Belt']=50, ['Ninja Hakama']=52, ['Leaping Boots']=7,
     ['Fang Earring']=55, ['Spike Earring']=55, ['Ochimusha Kote']=34,
@@ -73,7 +73,7 @@ local fallbacks = {
     Ear1 = { 'Bloodbead Earring' },
     Ear2 = { 'Wing Earring', 'Beetle Earring' },
     Body = { 'Ninja Chainmail', 'Brigandine', 'Mrc.Cpt. Doublet' },
-    Hands = { 'Battle Gloves' },
+    Hands = { 'Ninja Tekko', 'Ochimusha Kote', 'Chain Mittens' },
     Ring1 = { 'Ametrine Ring', 'Sardonyx Ring' },
     Ring2 = { 'Ametrine Ring', 'Opal Ring' },
     Back = { "Traveler's Mantle" },
@@ -194,7 +194,7 @@ end
 profile.OnLoad = function()
     gSettings.AllowSyncEquip = true
     gSettings.AllowAddSet = false
-    say('Loaded v1.2. /lac fwd help for commands. Weapons and ammo are manual.')
+    say('Loaded v1.3. /lac fwd help for commands. Weapons and ammo are manual.')
 end
 profile.OnUnload = function() end
 profile.HandleCommand = function(args)
