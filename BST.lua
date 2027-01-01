@@ -1,4 +1,4 @@
--- CatsEyeXI BST 75 / LuAshitacast v1.7
+-- CatsEyeXI BST 75 / LuAshitacast v1.8
 -- Weapons and ammo are manual by design: protect trial axe, TP, jugs and food.
 local profile = {}
 local sets = {
@@ -17,13 +17,14 @@ local sets = {
         Legs = 'Beast Trousers', Feet = 'Beast Gaiters',
     },
     TP = {
-        Head = 'Emperor Hairpin', Neck = 'Chivalrous Chain',
+        Head = "Patroclus's Helm", Neck = 'Chivalrous Chain',
         Ear1 = 'Fang Earring', Ear2 = 'Spike Earring',
         Body = 'Haubergeon +1', Hands = 'Dusk Gloves',
         Ring1 = 'Rajas Ring', Ring2 = "Sniper's Ring",
         Back = 'Amemet Mantle +1', Waist = 'Swift Belt',
         Legs = "Herder's Subligar", Feet = 'Dusk Ledelsens',
     },
+    Ziel74 = { Neck = 'Ziel Charm' },
     Accuracy = {
         Hands = 'Ryl.Kgt. Mufflers', Feet = 'Leaping Boots',
         Ring1 = "Sniper's Ring", Ring2 = "Sniper's Ring",
@@ -32,7 +33,7 @@ local sets = {
     Charm = {
         Head = 'Beast Helm', Neck = 'Bird Whistle', Body = 'Beast Jackcoat',
         Hands = 'Beast Gloves', Ring1 = 'Moon Ring', Ring2 = 'Moon Ring',
-        Waist = 'Corsette', Legs = 'Beast Trousers', Feet = 'Beast Gaiters',
+        Waist = 'Corsette', Legs = 'Monster Trousers', Feet = 'Beast Gaiters',
     },
     Ready = {
         Head = "Noble's Ribbon", Neck = 'Bird Whistle',
@@ -100,6 +101,14 @@ local function equip(name)
     end
     gFunc.EquipSet(gear)
 end
+local function equipZiel()
+    local p = gData.GetPlayer()
+    if not p then return end
+    local n = tonumber(p.MainJobLevel) or 0
+    local sync = tonumber(p.MainJobSync) or 0
+    if not gSettings.AllowSyncEquip and sync > 0 then n = math.min(n, sync) end
+    if n >= 74 then equip('Ziel74') end
+end
 -- Keep pet bonuses when the master is standing back, including tank mode.
 local function base()
     local p = gData.GetPlayer()
@@ -107,7 +116,7 @@ local function base()
     local pet = gData.GetPet()
     if p.Status == 'Engaged' then
         equip('TP')
-        if mode == 'acc' then equip('Accuracy') end
+        if mode == 'acc' then equip('Accuracy'); equipZiel() end
         if mode == 'tank' then equip('Tank'); equip('TankMaster') end
     else
         equip('Idle')
@@ -127,7 +136,7 @@ end
 profile.OnLoad = function()
     gSettings.AllowSyncEquip = true -- ACE gear scaling; use /lac fwd sync off for strict caps
     gSettings.AllowAddSet = false
-    say('Loaded v1.7. /lac fwd help for commands. Weapons and ammo are manual.')
+    say('Loaded v1.8. /lac fwd help for commands. Weapons and ammo are manual.')
 end
 profile.OnUnload = function() end
 profile.HandleCommand = function(args)
@@ -157,7 +166,7 @@ profile.HandleDefault = function()
     local a = gData.GetPetAction()
     if not a and p.Status == 'Idle' and (not pet or pet.Status ~= 'Engaged') and
        (townMode == 'on' or (townMode == 'auto' and env and towns[env.Area])) then
-        equip('Town'); return
+        equip('Idle'); equip('Town'); return
     end
     if base() then petAction() end
 end
@@ -180,7 +189,8 @@ profile.HandleWeaponskill = function()
     elseif a and a.Name == 'Mistral Axe' then equip('Mistral')
     elseif a and a.Name == 'Decimation' then equip('Decimation')
     elseif a and a.Name == 'Smash Axe' then equip('Accuracy')
-    else equip('WS') end -- includes Mistral Axe and Decimation
+    else equip('WS') end
+    if a and a.Name ~= 'Cloudsplitter' and a.Name ~= 'Primal Rend' then equipZiel() end
 end
 -- Leave the current gear alone during item use.
 profile.HandleItem = function() end
