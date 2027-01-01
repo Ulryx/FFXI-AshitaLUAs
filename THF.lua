@@ -1,4 +1,4 @@
--- CatsEyeXI THF / LuAshitacast v1.0
+-- CatsEyeXI THF / LuAshitacast v1.1
 -- Ulryx's owned gear; level-aware from low levels to 75.
 -- Main, Sub, Range and Ammo are manual (including future Thief's Knife).
 local profile = {}
@@ -6,7 +6,7 @@ local sets = {
     Idle = {
         Head = 'Emperor Hairpin', Neck = 'Chivalrous Chain',
         Ear1 = 'Bloodbead Earring', Ear2 = 'Wing Earring',
-        Body = 'Brigandine', Hands = 'Battle Gloves',
+        Body = 'Scorpion Harness', Hands = 'Battle Gloves',
         Ring1 = 'Rajas Ring', Ring2 = 'Chrysoberyl Ring',
         Back = "Traveler's Mantle", Waist = 'Swift Belt',
         Legs = 'Mrc.Cpt. Hose', Feet = 'Leaping Boots',
@@ -14,11 +14,12 @@ local sets = {
     TP = {
         Head = "Patroclus's Helm", Neck = 'Chivalrous Chain',
         Ear1 = 'Fang Earring', Ear2 = 'Spike Earring',
-        Body = 'Brigandine', Hands = 'Dusk Gloves',
+        Body = 'Scorpion Harness', Hands = 'Dusk Gloves',
         Ring1 = 'Rajas Ring', Ring2 = "Sniper's Ring",
         Back = 'Amemet Mantle +1', Waist = 'Swift Belt',
         Legs = 'Mrc.Cpt. Hose', Feet = 'Dusk Ledelsens',
     },
+    Ziel74 = { Neck = 'Ziel Charm' },
     Accuracy = {
         Hands = 'Battle Gloves', Ring1 = "Sniper's Ring", Ring2 = "Sniper's Ring",
     },
@@ -46,7 +47,7 @@ local sets = {
 profile.Sets = sets
 
 local levels = {
-    ['Emperor Hairpin']=24, ["Patroclus's Helm"]=60, ['Chivalrous Chain']=60,
+    ['Emperor Hairpin']=24, ["Patroclus's Helm"]=60, ['Chivalrous Chain']=60, ['Ziel Charm']=74, ['Scorpion Harness']=57,
     ['Focus Collar']=18, ['Justice Badge']=7, ['Bloodbead Earring']=32,
     ['Wing Earring']=35, ['Fang Earring']=55, ['Spike Earring']=55,
     ['Beetle Earring']=21, ['Brigandine']=45, ['Mrc.Cpt. Doublet']=30,
@@ -64,7 +65,7 @@ local fallbacks = {
     Neck = { 'Focus Collar', 'Justice Badge' },
     Ear1 = { 'Beetle Earring' },
     Ear2 = { 'Wing Earring' },
-    Body = { 'Mrc.Cpt. Doublet' },
+    Body = { 'Brigandine', 'Mrc.Cpt. Doublet' },
     Hands = { 'Battle Gloves' },
     Ring1 = { 'Rajas Ring', 'Sardonyx Ring', "San d'Orian Ring" },
     Ring2 = { 'Ametrine Ring', 'Opal Ring' },
@@ -153,6 +154,7 @@ local function combat(p)
     local out = copyset('TP')
     if mode == 'acc' and level(p) >= 40 then overlay(out, 'Accuracy')
     elseif mode == 'eva' then overlay(out, 'Evasion') end
+    if mode == 'acc' and level(p) >= 74 then overlay(out, 'Ziel74') end
     return out
 end
 local function applyBuffs(out, forceSA, forceTA)
@@ -171,7 +173,7 @@ end
 profile.OnLoad = function()
     gSettings.AllowSyncEquip = true
     gSettings.AllowAddSet = false
-    say('Loaded v1.0 in TH mode. /lac fwd help for commands. Weapons and ammo are manual.')
+    say('Loaded v1.1 in TH mode. /lac fwd help for commands. Weapons and ammo are manual.')
 end
 profile.OnUnload = function() end
 profile.HandleCommand = function(args)
@@ -228,6 +230,10 @@ profile.HandleWeaponskill = function()
     if not p then return end
     local out = combat(p)
     overlay(out, 'WS')
+    local a = gData.GetAction()
+    if level(p) >= 74 and a and a.Name ~= 'Aeolian Edge' and a.Name ~= 'Gust Slash' and a.Name ~= 'Cyclone' and a.Name ~= 'Energy Steal' and a.Name ~= 'Energy Drain' then
+        overlay(out, 'Ziel74')
+    elseif level(p) >= 74 then out.Neck = 'Chivalrous Chain' end
     if mode == 'acc' and level(p) >= 40 then overlay(out, 'Accuracy') end
     applyBuffs(out)
     applyTH(out)
